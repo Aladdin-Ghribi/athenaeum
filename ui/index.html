@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Athenaeum</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="6" width="5" height="20" /><rect x="10" y="4" width="4" height="22" />
+        <rect x="15" y="8" width="5" height="18" /><path d="M22 9.5l3.6-1 4.4 16.6-3.6 1z" />
+        <rect x="2" y="27" width="28" height="2" />
+      </svg>
+      <div>
+        <h1>Athenaeum</h1>
+        <p class="brand-sub">A private library</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" role="tab" data-view="shelves" aria-selected="true">My Shelves</button>
+      <button class="tab" role="tab" data-view="stacks" aria-selected="false">The Stacks</button>
+    </nav>
+
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
+      <input id="search" type="search" placeholder="Search your shelves" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+    </label>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Filters"></aside>
+
+    <main class="main" id="main">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" id="eyebrow">Collection</p>
+          <h2 id="heading">All books</h2>
+        </div>
+        <div class="section-tools" id="tools"></div>
+      </div>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <!-- Book details: a catalogue card -->
+  <div class="overlay" id="detail" hidden>
+    <div class="detail" role="dialog" aria-modal="true" aria-labelledby="d-title">
+      <button class="icon-btn close" data-close aria-label="Close">
+        <svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <div class="detail-cover" id="d-cover"></div>
+      <article class="card-stock">
+        <p class="callno" id="d-callno"></p>
+        <h3 id="d-title"></h3>
+        <p class="d-authors" id="d-authors"></p>
+        <dl class="d-facts" id="d-facts"></dl>
+        <div class="stamps" id="d-tags"></div>
+        <div class="d-desc" id="d-desc"></div>
+        <div class="d-actions" id="d-actions"></div>
+        <form class="d-edit" id="d-edit" hidden></form>
+      </article>
+    </div>
+  </div>
+
+  <!-- Reader -->
+  <div class="reader" id="reader" data-theme="paper" hidden>
+    <div class="reader-bar">
+      <button class="btn ghost" data-close-reader>
+        <svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" /></svg> <span class="hide-sm">Shelves</span>
+      </button>
+      <button class="icon-btn" id="r-toc-btn" title="Contents (T)" aria-label="Contents">
+        <svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h8" /></svg>
+      </button>
+      <p class="reader-title" id="r-title"></p>
+      <button class="icon-btn" id="r-settings" title="Page and theme" aria-label="Reading settings">
+        <svg viewBox="0 0 20 20"><path d="M4 16L8.5 4h1L14 16M5.6 12h6.8" /><path d="M15 9.5v6.5M13 13.5h4" /></svg>
+      </button>
+      <button class="icon-btn" id="r-full" title="Full screen (F)" aria-label="Full screen">
+        <svg viewBox="0 0 20 20"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4" /></svg>
+      </button>
+      <button class="btn ghost hide-sm" id="r-external">System viewer</button>
+    </div>
+
+    <div class="r-panel" id="r-panel" hidden>
+      <p class="r-label">Pages</p>
+      <div class="seg">
+        <button data-layout-choice="auto">Auto</button>
+        <button data-layout-choice="single">One page</button>
+        <button data-layout-choice="spread">Two pages</button>
+      </div>
+      <p class="r-label">Paper</p>
+      <div class="seg">
+        <button data-theme-choice="paper">White</button>
+        <button data-theme-choice="sepia">Sepia</button>
+        <button data-theme-choice="night">Night</button>
+      </div>
+      <p class="r-label">Zoom</p>
+      <div class="seg zoom">
+        <button id="r-zoom-out" aria-label="Zoom out">−</button>
+        <span id="r-zoom-level">100%</span>
+        <button id="r-zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <p class="r-keys">← → turn pages · T contents · F full screen · Esc close</p>
+    </div>
+
+    <div class="desk" id="r-desk">
+      <button class="turn prev" id="r-prev" aria-label="Previous page"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" /></svg></button>
+      <div class="spread" id="r-spread">
+        <div class="pg left" id="r-left"></div>
+        <div class="pg right" id="r-right"></div>
+      </div>
+      <button class="turn next" id="r-next" aria-label="Next page"><svg viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5" /></svg></button>
+      <p class="r-status" id="r-status" hidden></p>
+    </div>
+
+    <div class="reader-foot">
+      <input type="range" id="r-scrub" min="1" max="1" value="1" aria-label="Page" />
+      <span class="r-pos" id="r-pos"></span>
+    </div>
+
+    <div class="xlate" id="r-xlate" role="dialog" aria-label="Arabic translation" hidden>
+      <div class="x-head">
+        <span class="x-lang">English <i>&rarr;</i> <span lang="ar" dir="rtl">العربية</span></span>
+        <button class="icon-btn" id="x-close" aria-label="Close translation"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" /></svg></button>
+      </div>
+      <p class="x-src" id="x-src"></p>
+      <p class="x-out" id="x-out" lang="ar" dir="rtl"></p>
+      <ul class="x-alts" id="x-alts" lang="ar" dir="rtl"></ul>
+      <p class="x-err" id="x-err" hidden></p>
+      <div class="x-foot">
+        <button class="btn ghost" id="x-copy">Copy Arabic</button>
+        <span class="x-credit">via MyMemory</span>
+      </div>
+    </div>
+
+    <aside class="toc" id="r-toc" hidden aria-label="Contents">
+      <div class="toc-head"><p>Contents</p>
+        <button class="icon-btn" id="r-toc-close" aria-label="Close contents"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" /></svg></button>
+      </div>
+      <div class="toc-list" id="r-toc-list"></div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="dev-mock.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="reader.js"></script>
+  <script src="translate-panel.js"></script>
+</body>
+</html>
